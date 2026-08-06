@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EnterpriseVerse AI — Living Pixel Digital Twin of Enterprise Knowledge</title>
+    <!-- Pixel & Terminal Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css" />
+    <!-- Three.js 3D WebGL Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  </head>
+  <body>
+    <!-- FIRST-TIME RETRO PIXEL LANDING MODE SELECTION VIEW -->
+    <div id="landing-view">
+      <div class="pixel-frame-container">
+        <!-- TOP LOGO URL BRAND -->
+        <div class="pixel-top-link">enterpriseverse.ai</div>
+
+        <!-- MAIN PIXEL TITLE -->
+        <h1 class="pixel-main-title">ENTERPRISE<span class="lime-highlight">VERSE AI</span></h1>
+        
+        <!-- SUBTITLE WITH LIME ACCENT -->
+        <p class="pixel-subtitle">
+          WELCOME TO ENTERPRISEVERSE AI — CHOOSE HOW YOU WANT TO BEGIN
+        </p>
+
+        <!-- RETRO 8-BIT PIXEL SKYLINE ART -->
+        <div class="pixel-skyline-wrapper">
+          <div class="pixel-skyline-art">
+            <!-- SVG Pixel Skyscrapers with lit windows -->
+            <svg viewBox="0 0 800 120" preserveAspectRatio="none" class="pixel-skyline-svg">
+              <rect x="20" y="40" width="60" height="80" fill="#18181b" stroke="#ccff00" stroke-width="1.5" />
+              <rect x="28" y="50" width="10" height="10" fill="#ccff00" />
+              <rect x="45" y="50" width="10" height="10" fill="#3f3f46" />
+              <rect x="62" y="50" width="10" height="10" fill="#ccff00" />
+              <rect x="90" y="60" width="50" height="60" fill="#18181b" stroke="#71717a" stroke-width="1" />
+              <rect x="150" y="15" width="80" height="105" fill="#18181b" stroke="#ccff00" stroke-width="1.5" />
+              <line x1="150" y1="15" x2="230" y2="15" stroke="#ccff00" stroke-width="4" />
+              <rect x="240" y="55" width="55" height="65" fill="#18181b" stroke="#71717a" stroke-width="1" />
+              <rect x="305" y="30" width="85" height="90" fill="#18181b" stroke="#ccff00" stroke-width="1.5" />
+              <rect x="400" y="65" width="50" height="55" fill="#18181b" stroke="#71717a" stroke-width="1" />
+              <rect x="460" y="10" width="80" height="110" fill="#18181b" stroke="#ccff00" stroke-width="1.5" />
+              <rect x="550" y="60" width="60" height="60" fill="#18181b" stroke="#71717a" stroke-width="1" />
+              <rect x="620" y="35" width="75" height="85" fill="#18181b" stroke="#ccff00" stroke-width="1.5" />
+              <rect x="705" y="70" width="65" height="50" fill="#18181b" stroke="#71717a" stroke-width="1" />
+            </svg>
+          </div>
+          <div class="pixel-lime-divider"></div>
+        </div>
+
+        <!-- THREE PRIMARY OPERATING MODES SELECTION GRID -->
+        <div class="pixel-mode-options-container">
+          <!-- MODE 1: DEMO ENTERPRISE -->
+          <div class="pixel-mode-card" id="mode-demo-card">
+            <h2 class="mode-card-title">[ Explore Demo Enterprise ]</h2>
+            <p class="mode-card-desc">
+              A fully populated enterprise with live AI, cloud infrastructure, analytics and activity. Pre-loaded with 500+ repositories, 100+ APIs, 300+ staff, and live 3D city traffic.
+            </p>
+            <button id="start-demo-btn" class="pixel-enter-btn">
+              START DEMO MODE [→]
+            </button>
+          </div>
+
+          <!-- MODE 2: CONNECT MY ENTERPRISE -->
+          <div class="pixel-mode-card" id="mode-live-card">
+            <h2 class="mode-card-title">[ Connect My Enterprise ]</h2>
+            <p class="mode-card-desc">
+              Securely connect GitHub, Jira, AWS, Azure, Slack, databases and other enterprise systems to generate your own real-time Digital Twin with continuous synchronization.
+            </p>
+            <button id="start-live-btn" class="pixel-enter-btn">
+              CONNECT SYSTEMS [→]
+            </button>
+          </div>
+
+          <!-- MODE 3: CREATE ENTERPRISE SANDBOX -->
+          <div class="pixel-mode-card" id="mode-sandbox-card">
+            <h2 class="mode-card-title">[ Create Enterprise Sandbox ]</h2>
+            <p class="mode-card-desc">
+              Design a new enterprise from scratch, simulate architecture, AI agents, incidents, cloud outages, employee changes, and What-If scenario simulations in the 3D Design Lab.
+            </p>
+            <button id="start-sandbox-btn" class="pixel-enter-btn">
+              OPEN SANDBOX LAB [→]
+            </button>
+          </div>
+        </div>
+
+        <!-- BOTTOM FOOTER LABELS -->
+        <div class="pixel-footer-bar">
+          <div class="pixel-footer-left">EXPLORE · CONNECT · SIMULATE</div>
+          <div class="pixel-footer-right">ENTERPRISEVERSE AI DIGITAL TWIN</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN 3D CITY WORKSPACE VIEWPORT -->
+    <div id="app-viewport">
+      <!-- THREE.JS 3D WEBGL CANVAS CONTAINER -->
+      <div id="city-canvas-container"></div>
+
+      <!-- TOP PRIMARY HUD HEADER -->
+      <header class="hud-header">
+        <div id="brand-logo-btn" class="hud-brand">
+          <span class="retro-badge-brand">[CITY]</span>
+          <div>
+            <div class="hud-brand-title">EnterpriseVerse AI</div>
+            <div class="hud-brand-sub" id="org-name-subtitle">OmniCorp Global Knowledge Mesh</div>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <button id="mode-switcher-btn" class="btn-hud-action active" style="border: 1.5px solid var(--accent-lime); font-weight:700;">
+            MODE: DEMO ENTERPRISE [SWITCH]
+          </button>
+          <input
+            type="text"
+            id="search-input"
+            class="hud-search-input"
+            placeholder="[SEARCH] Search repos, teams, languages, APIs..."
+          />
+          <div id="district-filters" class="hud-filter-pills">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+      </header>
+
+      <!-- TOP SECONDARY BAR (TIMELINE & HEATMAPS) -->
+      <div class="hud-secondary-bar">
+        <span class="tool-label">Timeline:</span>
+        <button class="filter-pill" data-timeline="yesterday">Yesterday</button>
+        <button class="filter-pill active" data-timeline="today">Today</button>
+        <button class="filter-pill" data-timeline="last_week">Last Week</button>
+        <button class="filter-pill" data-timeline="last_month">Last Month</button>
+
+        <span style="color: var(--glass-border);">|</span>
+
+        <span class="tool-label">3D Heatmap:</span>
+        <select id="heatmap-select" class="hud-select">
+          <option value="none">Standard Metaphor Colors</option>
+          <option value="techDebt">Technical Debt Heatmap</option>
+          <option value="risk">Security Risk Score Heatmap</option>
+          <option value="cloud">Cloud Utilization Heatmap</option>
+          <option value="activity">Engineering Activity Heatmap</option>
+        </select>
+
+        <span style="color: var(--glass-border);">|</span>
+
+        <button id="integrations-btn" class="btn-hud-action">
+          [SYNC] Integrations Hub
+        </button>
+
+        <button id="knowledge-graph-btn" class="btn-hud-action">
+          [GRAPH] Knowledge Graph
+        </button>
+
+        <button id="analytics-btn" class="btn-hud-action">
+          [ANALYTICS] Velocity Dashboard
+        </button>
+      </div>
+
+      <!-- SANDBOX DESIGN LAB TOOLBAR (ACTIVE IN SANDBOX MODE) -->
+      <div id="sandbox-toolbar" class="sandbox-toolbar-bar hidden">
+        <span class="tool-label" style="color: var(--accent-lime);">[SANDBOX DESIGN LAB]:</span>
+        <button id="sb-creator-btn" class="btn-hud-action">[+] Create Enterprise</button>
+        <select id="sb-place-select" class="hud-select">
+          <option value="">[+] Place Object on Grid...</option>
+          <option value="building">[REPO] Repository Tower</option>
+          <option value="factory">[SVC] Microservice Factory</option>
+          <option value="bank">[DB] Database Bank</option>
+          <option value="power_plant">[POWER] Cloud Power Station</option>
+          <option value="police_station">[IAM] Security Police Station</option>
+          <option value="fire_station">[INCIDENT] Operations Hub</option>
+          <option value="robot">[BOT] AI Agent Node</option>
+          <option value="business_tower">[BIZ] Business Tower</option>
+        </select>
+        <select id="sb-sim-select" class="hud-select">
+          <option value="">[SIM] Run Simulation...</option>
+          <option value="commit_spike">Simulate Large Commit Spike</option>
+          <option value="deployment">Trigger ArgoCD Deployment</option>
+          <option value="db_crash">Simulate Primary DB Crash</option>
+          <option value="cyber_attack">Simulate Security Attack</option>
+          <option value="cloud_outage">Simulate Cloud Region Outage</option>
+          <option value="ai_automation">Run AI Refactoring Agent</option>
+        </select>
+        <select id="sb-whatif-select" class="hud-select">
+          <option value="">[WHAT-IF] Scenario Playground...</option>
+          <option value="aws_failure">What if AWS Fails?</option>
+          <option value="staff_exit">What if Lead Engineer Resigns?</option>
+          <option value="traffic_double">What if API Traffic Doubles?</option>
+        </select>
+        <button id="sb-presentation-btn" class="btn-hud-action">[TOUR] Presentation Mode</button>
+        <button id="sb-export-png-btn" class="btn-hud-action">[PNG] Export Snapshot</button>
+        <button id="sb-export-report-btn" class="btn-hud-action">[PDF] Export Architecture</button>
+      </div>
+
+      <!-- PRESENTATION NARRATION BANNER -->
+      <div id="presentation-banner" class="presentation-narration-banner hidden">
+        <span id="presentation-text">[PRESENTATION MODE]: Guided Camera Tour of Enterprise City...</span>
+        <button id="exit-presentation-btn" class="drawer-close-btn">[EXIT TOUR]</button>
+      </div>
+
+      <!-- BOTTOM-LEFT CAMERA CONTROLS -->
+      <div class="hud-camera-controls">
+        <button id="zoom-in-btn" class="btn-icon" title="Zoom In">+</button>
+        <button id="zoom-out-btn" class="btn-icon" title="Zoom Out">−</button>
+        <button id="rotate-btn" class="btn-icon" title="Rotate 3D City">[R]</button>
+        <button id="flight-mode-btn" class="btn-hud-action" title="Toggle Drone Camera Flight Mode" style="font-size: 12px;">[FLY] Flight Mode</button>
+        <button id="labels-toggle-btn" class="btn-hud-action active" title="Toggle 3D Floating Name Tags" style="font-size: 12px;">[TAGS] 3D Tags</button>
+        <button id="reset-btn" class="btn-icon" title="Reset Camera View">[C]</button>
+      </div>
+
+      <!-- BUILDING INTELLIGENCE SIDE DRAWER -->
+      <aside id="building-drawer" class="drawer-panel">
+        <div class="drawer-header">
+          <div>
+            <span id="drawer-type-badge" class="drawer-type-badge">[BUILDING] Building</span>
+            <h2 id="drawer-title" class="drawer-title">Repository Title</h2>
+          </div>
+          <button id="drawer-close-btn" class="drawer-close-btn">[X]</button>
+        </div>
+
+        <div class="drawer-body">
+          <div id="drawer-meta-grid" class="meta-grid">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div>
+            <h3 class="section-heading">Overview & Purpose</h3>
+            <p id="drawer-description" style="color: var(--text-muted); font-size: 13px; line-height: 1.6;">
+              Asset description...
+            </p>
+          </div>
+
+          <div>
+            <h3 class="section-heading">Technical Debt & Risk Note</h3>
+            <p id="drawer-tech-debt" style="color: var(--status-warning); font-size: 13px; line-height: 1.5; background: rgba(245, 158, 11, 0.08); padding: 10px; border-radius: 8px; border: 1px solid rgba(245, 158, 11, 0.2);">
+              Tech debt note...
+            </p>
+          </div>
+
+          <div>
+            <h3 class="section-heading">Connected Dependencies & APIs</h3>
+            <div id="drawer-deps-list" style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <!-- Connected dependencies -->
+            </div>
+          </div>
+
+          <div>
+            <h3 class="section-heading">Gemini AI Actions</h3>
+            <div class="ai-action-grid">
+              <button class="btn-ai-action" data-ai-action="explain">
+                <span>[EXEC]</span> Explain Repo
+              </button>
+              <button class="btn-ai-action" data-ai-action="architecture">
+                <span>[ARCH]</span> Architecture Audit
+              </button>
+              <button class="btn-ai-action" data-ai-action="dependencies">
+                <span>[BLAST]</span> Blast Radius
+              </button>
+              <button class="btn-ai-action" data-ai-action="tech_debt">
+                <span>[DEBT]</span> Refactoring Plan
+              </button>
+              <button class="btn-ai-action" data-ai-action="onboarding" style="grid-column: span 2;">
+                <span>[BRIEF]</span> Engineer Onboarding Briefing
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="section-heading">Gemini AI Architectural Insights</h3>
+            <div id="drawer-ai-response" class="ai-response-box">
+              Select an AI action above or click any 3D building to generate real-time AI architectural insights.
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MODE SELECTION / SWITCHER MODAL -->
+      <div id="mode-switcher-modal" class="analytics-modal hidden">
+        <div class="analytics-modal-dialog" style="max-width: 800px; width: 90%;">
+          <div class="drawer-header" style="border-bottom: 1px solid var(--glass-border); padding-bottom: 12px;">
+            <div>
+              <span class="drawer-type-badge">[OPERATING MODES]</span>
+              <h2 class="drawer-title" style="font-size: 20px;">Switch EnterpriseVerse Operating Mode</h2>
+            </div>
+            <button id="mode-modal-close-btn" class="drawer-close-btn">[X]</button>
+          </div>
+          <div class="analytics-modal-body" style="padding: 20px 0; display: flex; flex-direction: column; gap: 16px;">
+            <div class="mode-select-option-box" id="opt-switch-demo">
+              <h4>[1] DEMO ENTERPRISE MODE</h4>
+              <p>Instantly load pre-populated 500+ repositories, 100+ APIs, 300+ staff, and active city telemetry without configuration.</p>
+              <button class="pixel-enter-btn" style="margin-top: 10px;" id="btn-select-demo">ACTIVATE DEMO MODE [→]</button>
+            </div>
+            <div class="mode-select-option-box" id="opt-switch-live">
+              <h4>[2] LIVE ENTERPRISE MODE</h4>
+              <p>Connect GitHub, Jira, AWS, Azure, Slack, Postgres, and local folders to continuously synchronize your real enterprise digital twin.</p>
+              <button class="pixel-enter-btn" style="margin-top: 10px;" id="btn-select-live">ACTIVATE LIVE ENTERPRISE [→]</button>
+            </div>
+            <div class="mode-select-option-box" id="opt-switch-sandbox">
+              <h4>[3] SANDBOX MODE (ENTERPRISE DESIGN LAB)</h4>
+              <p>Design a new enterprise from scratch, place 3D assets on grid, run What-If simulations, and export architectural reports.</p>
+              <button class="pixel-enter-btn" style="margin-top: 10px;" id="btn-select-sandbox">ACTIVATE SANDBOX LAB [→]</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ENTERPRISE CREATOR MODAL (SANDBOX MODE) -->
+      <div id="creator-modal" class="analytics-modal hidden">
+        <div class="analytics-modal-dialog" style="max-width: 700px; width: 90%;">
+          <div class="drawer-header" style="border-bottom: 1px solid var(--glass-border); padding-bottom: 12px;">
+            <div>
+              <span class="drawer-type-badge">[DESIGN LAB]</span>
+              <h2 class="drawer-title" style="font-size: 20px;">Create New Enterprise Architecture</h2>
+            </div>
+            <button id="creator-close-btn" class="drawer-close-btn">[X]</button>
+          </div>
+          <div class="analytics-modal-body" style="padding: 20px 0;">
+            <form id="enterprise-creator-form" style="display: flex; flex-direction: column; gap: 14px;">
+              <div>
+                <label style="display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Company Name:</label>
+                <input type="text" id="cr-name" class="hud-search-input" style="width: 100%;" value="Apex Financial Systems" required />
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div>
+                  <label style="display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Industry:</label>
+                  <select id="cr-industry" class="hud-select" style="width: 100%;">
+                    <option value="FinTech">FinTech & Banking</option>
+                    <option value="HealthTech">HealthTech & Medical</option>
+                    <option value="E-Commerce">Global E-Commerce</option>
+                    <option value="SaaS">Enterprise SaaS</option>
+                    <option value="Defense">Defense & Aerospace</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Company Size:</label>
+                  <select id="cr-size" class="hud-select" style="width: 100%;">
+                    <option value="startup">Startup (10-50 Staff)</option>
+                    <option value="scaleup" selected>Scaleup (100-300 Staff)</option>
+                    <option value="enterprise">Enterprise (500+ Staff)</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div>
+                  <label style="display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Cloud Provider:</label>
+                  <select id="cr-cloud" class="hud-select" style="width: 100%;">
+                    <option value="AWS">Amazon Web Services (AWS)</option>
+                    <option value="GCP">Google Cloud Platform (GCP)</option>
+                    <option value="Azure">Microsoft Azure</option>
+                    <option value="Multi-Cloud">Multi-Cloud Hybrid</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Dev Tech Stack:</label>
+                  <select id="cr-stack" class="hud-select" style="width: 100%;">
+                    <option value="TypeScript / Node.js">TypeScript & Node.js</option>
+                    <option value="Java / Spring Boot">Java 21 & Spring Boot</option>
+                    <option value="Go / gRPC">Go & gRPC Microservices</option>
+                    <option value="Python / FastAPI">Python & FastAPI AI Services</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label style="display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">Architecture Style:</label>
+                <select id="cr-arch" class="hud-select" style="width: 100%;">
+                  <option value="Event-Driven Microservices">Event-Driven Microservices</option>
+                  <option value="Modular Monolith">Modular Monolith</option>
+                  <option value="Serverless Cloud Native">Serverless Cloud Native</option>
+                </select>
+              </div>
+              <button type="submit" class="pixel-enter-btn" style="margin-top: 10px;">
+                GENERATE ENTERPRISE CITY [→]
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ENTERPRISE ANALYTICS DASHBOARD MODAL -->
+      <div id="analytics-modal" class="analytics-modal-overlay hidden">
+        <div class="analytics-modal-card">
+          <div class="analytics-modal-header">
+            <h3>[ANALYTICS] Enterprise Intelligence & Velocity Dashboard</h3>
+            <button id="analytics-close-btn" class="drawer-close-btn">[X]</button>
+          </div>
+          <div id="analytics-content" class="analytics-modal-body">
+            <!-- Populated by AnalyticsEngine -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ENTERPRISE INTEGRATION HUB MODAL -->
+      <div id="integrations-modal" class="analytics-modal hidden">
+        <div class="analytics-modal-dialog" style="max-width: 1100px; width: 92%;">
+          <div class="drawer-header" style="border-bottom: 1px solid var(--glass-border); padding-bottom: 12px;">
+            <div>
+              <span class="drawer-type-badge">[CONNECTIVITY] Enterprise Connectivity</span>
+              <h2 class="drawer-title" style="font-size: 20px;">Enterprise Integrations Hub & Sync Engine</h2>
+            </div>
+            <button id="integrations-close-btn" class="drawer-close-btn">[X]</button>
+          </div>
+          <div id="integrations-content" class="analytics-modal-body" style="padding: 20px 0;">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- KNOWLEDGE GRAPH VISUALIZER MODAL -->
+      <div id="graph-modal" class="analytics-modal hidden">
+        <div class="analytics-modal-dialog" style="max-width: 1100px; width: 92%;">
+          <div class="drawer-header" style="border-bottom: 1px solid var(--glass-border); padding-bottom: 12px;">
+            <div>
+              <span class="drawer-type-badge">[GRAPH] Enterprise Knowledge Graph</span>
+              <h2 class="drawer-title" style="font-size: 20px;">Unified Relationship Mesh & Blast Radius Tracing</h2>
+            </div>
+            <button id="graph-close-btn" class="drawer-close-btn">[X]</button>
+          </div>
+          <div id="graph-content" class="analytics-modal-body" style="padding: 20px 0;">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- FLOATING AI COPILOT ASSISTANT -->
+      <div id="copilot-container" class="ai-copilot-container">
+        <div id="copilot-window" class="copilot-window hidden">
+          <div class="copilot-header">
+            <div style="font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+              <span>[GEMINI]</span> Gemini AI Systems Architect
+            </div>
+            <button id="copilot-close-btn" class="drawer-close-btn">[X]</button>
+          </div>
+
+          <div id="copilot-messages" class="copilot-messages">
+            <div class="chat-bubble ai">
+              Welcome to <strong>EnterpriseVerse AI</strong>! I am your AI Systems Architect. Ask me about system dependencies, technical debt, refactoring strategies, security posture, or new engineer onboarding briefs across all enterprise districts.
+            </div>
+          </div>
+
+          <div class="copilot-pills">
+            <span class="chip-prompt" data-prompt="Summarize the enterprise architecture across all 8 districts.">Summarize 8 districts</span>
+            <span class="chip-prompt" data-prompt="Where is the highest technical debt risk?">Technical debt risk</span>
+            <span class="chip-prompt" data-prompt="Analyze the Payment Gateway dependencies and risk.">Payment Gateway risk</span>
+            <span class="chip-prompt" data-prompt="What services are in warning or critical state?">Critical issues</span>
+          </div>
+
+          <div class="copilot-input-row">
+            <input
+              type="text"
+              id="copilot-input"
+              class="copilot-input"
+              placeholder="Ask Gemini about architecture, repos, debt..."
+            />
+            <button id="copilot-send-btn" class="copilot-send-btn">Send</button>
+          </div>
+        </div>
+
+        <button id="copilot-toggle-btn" class="copilot-toggle-btn">
+          <span style="font-size: 14px; font-weight: 700;">[GEMINI]</span> Ask Gemini Architect
+        </button>
+      </div>
+
+      <!-- CANVAS HOVER TOOLTIP -->
+      <div id="canvas-tooltip" class="canvas-tooltip">
+        <span class="tooltip-title">Building Name</span>
+        <span class="tooltip-sub">Metaphor • Owner</span>
+      </div>
+    </div>
+
+    <!-- SCRIPT ENTRY POINT -->
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
